@@ -5,6 +5,7 @@
 // gestures. You can also use WidgetTester to find child widgets in the widget
 // tree, read text, and verify that the values of widget properties are correct.
 
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:flutter_application_4/main.dart';
@@ -14,13 +15,13 @@ void main() {
     await tester.pumpWidget(const MyApp());
     await tester.pumpAndSettle();
 
-    expect(find.text('首页'), findsOneWidget);
-    expect(find.text('我的'), findsOneWidget);
+    expect(find.byKey(const Key('home-list')), findsOneWidget);
     expect(find.text('首页内容 1'), findsOneWidget);
 
     await tester.tap(find.text('我的'));
     await tester.pumpAndSettle();
 
+    expect(find.byKey(const Key('profile-page')), findsOneWidget);
     expect(find.text('我的页面'), findsOneWidget);
   });
 }
