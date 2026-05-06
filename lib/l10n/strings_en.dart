@@ -1,0 +1,18 @@
+const Map<String, String> stringsEn = <String, String>{
+  'app.title': 'Flutter Demo',
+  'home.title': 'Home',
+  'profile.title': 'Profile',
+  'setting.title': 'Settings',
+  'home.itemPrefix': 'Home item',
+  'common.lazyBuildHint': 'This tab builds when visited.',
+  'profile.pageTitle': 'Profile page',
+  'profile.hint': 'Initialized when switched to this tab.',
+  'setting.themeSwitchTitle': 'Black/White theme',
+  'setting.themeSwitchSubtitle': 'Switch between black and white style.',
+  'setting.localeSwitchTitle': 'Language',
+  'setting.localeSwitchSubtitle': 'Switch between Chinese and English.',
+  'setting.darkModeLabel': 'Dark',
+  'setting.lightModeLabel': 'Light',
+  'setting.englishLabel': 'English',
+  'setting.chineseLabel': 'Chinese',
+};

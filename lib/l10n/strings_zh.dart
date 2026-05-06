@@ -1,0 +1,18 @@
+const Map<String, String> stringsZh = <String, String>{
+  'app.title': 'Flutter 示例',
+  'home.title': '首页',
+  'profile.title': '我的',
+  'setting.title': '设置',
+  'home.itemPrefix': '首页内容',
+  'common.lazyBuildHint': '按需进入后再构建此 Tab',
+  'profile.pageTitle': '我的页面',
+  'profile.hint': '切换到该 Tab 时才会初始化构建',
+  'setting.themeSwitchTitle': '黑白主题',
+  'setting.themeSwitchSubtitle': '在黑色与白色主题间切换',
+  'setting.localeSwitchTitle': '语言',
+  'setting.localeSwitchSubtitle': '在中文与英文之间切换',
+  'setting.darkModeLabel': '黑色',
+  'setting.lightModeLabel': '白色',
+  'setting.englishLabel': '英文',
+  'setting.chineseLabel': '中文',
+};

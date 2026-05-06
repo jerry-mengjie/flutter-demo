@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart'; // 导入 go_router 路由库。
 
 import 'features/home/home_tab_page.dart'; // 导入首页 Tab 页面。
 import 'features/profile/profile_tab_page.dart'; // 导入个人页 Tab 页面。
+import 'features/settings/settings_tab_page.dart'; // 导入设置 Tab 页面。
 import 'shell/main_tab_scaffold.dart'; // 导入底部导航壳页面。
 
 final GoRouter appRouter = GoRouter(
@@ -25,7 +26,7 @@ final GoRouter appRouter = GoRouter(
             ); // 返回带底部导航的壳组件。
           }, // builder 回调结束。
       branches: <StatefulShellBranch>[
-        // 定义两个 Tab 分支路由。
+        // 定义三个 Tab 分支路由。
         StatefulShellBranch(
           // 定义第一个分支（首页）。
           preload: false, // 关闭预加载以实现按需初始化。
@@ -56,6 +57,21 @@ final GoRouter appRouter = GoRouter(
             ), // 我的 GoRoute 定义结束。
           ], // 我的分支 routes 结束。
         ), // 我的分支定义结束。
+        StatefulShellBranch(
+          // 定义第三个分支（设置）。
+          preload: false, // 关闭预加载以实现按需初始化。
+          routes: <RouteBase>[
+            // 设置分支下的路由列表。
+            GoRoute(
+              // 定义设置路由节点。
+              path: '/settings', // 设置路由路径。
+              builder: (BuildContext context, GoRouterState state) {
+                // 设置页面构建函数。
+                return const SettingsTabPage(); // 返回设置 Tab 组件。
+              }, // 设置 builder 结束。
+            ), // 设置 GoRoute 定义结束。
+          ], // 设置分支 routes 结束。
+        ), // 设置分支定义结束。
       ], // 分支列表定义结束。
     ), // StatefulShellRoute 配置结束。
   ], // 根路由集合结束。
