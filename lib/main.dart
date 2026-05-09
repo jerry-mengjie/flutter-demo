@@ -1,14 +1,18 @@
 import 'package:flutter/material.dart'; // 导入 Material 组件库。
 import 'package:flutter_localizations/flutter_localizations.dart'; // 导入 Flutter 内置国际化委托。
+import 'package:flutter_riverpod/flutter_riverpod.dart'; // 导入 Riverpod 根作用域组件。
+import 'package:mmkv/mmkv.dart'; // 导入 MMKV 初始化能力。
 
 import 'app_settings.dart'; // 导入全局应用设置状态。
 import 'app_router.dart'; // 导入全局路由配置。
 import 'l10n/app_strings.dart'; // 导入应用文案工具。
 import 'widgets/global_loading_overlay.dart'; // 导入全局 loading 覆盖层组件。
 
-void main() {
+Future<void> main() async {
   // 应用入口函数。
-  runApp(const MyApp()); // 挂载根组件并启动应用。
+  WidgetsFlutterBinding.ensureInitialized(); // 确保 Flutter 引擎初始化完成后再执行异步插件调用。
+  await MMKV.initialize(); // 在应用启动时初始化 MMKV 持久化存储。
+  runApp(const ProviderScope(child: MyApp())); // 挂载 ProviderScope 与根组件并启动应用。
 } // main 函数结束。
 
 class MyApp extends StatelessWidget {

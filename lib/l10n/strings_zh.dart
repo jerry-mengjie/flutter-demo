@@ -19,6 +19,18 @@ const Map<String, String> stringsZh = <String, String>{
   'network.loading': '加载中...', // loading 状态文案。
   'network.idle': '空闲', // 空闲状态文案。
   'network.resultTitle': '请求结果', // 请求结果标题文案。
+  'store.title': 'Store', // Store Tab 标题。
+  'store.rootDirTitle': 'MMKV 根目录', // MMKV 根目录标题文案。
+  'store.counterTitle': '计数器（Riverpod + MMKV）', // 计数区域标题文案。
+  'store.decrementButton': '减一并缓存', // 计数减一按钮文案。
+  'store.incrementButton': '加一并缓存', // 计数加一按钮文案。
+  'store.textTitle': '文本持久化', // 文本持久化标题文案。
+  'store.inputLabel': '输入文本', // 输入框标签文案。
+  'store.inputHint': '输入后点击保存到 MMKV', // 输入框提示文案。
+  'store.saveTextButton': '保存文本到缓存', // 保存文本按钮文案。
+  'store.clearCacheButton': '清空 Store 缓存', // 清空缓存按钮文案。
+  'store.savedTextTitle': '已保存文本', // 已保存文本标题文案。
+  'store.emptyText': '暂无已保存内容', // 空文本占位文案。
   'setting.themeSwitchTitle': '黑白主题',
   'setting.themeSwitchSubtitle': '在黑色与白色主题间切换',
   'setting.localeSwitchTitle': '语言',

@@ -5,6 +5,7 @@ import 'features/home/home_tab_page.dart'; // 导入首页 Tab 页面。
 import 'features/network/network_tab_page.dart'; // 导入网络请求演示 Tab 页面。
 import 'features/profile/profile_tab_page.dart'; // 导入个人页 Tab 页面。
 import 'features/settings/settings_tab_page.dart'; // 导入设置 Tab 页面。
+import 'features/store/store_tab_page.dart'; // 导入 Store 持久化演示 Tab 页面。
 import 'shell/main_tab_scaffold.dart'; // 导入底部导航壳页面。
 
 final GoRouter appRouter = GoRouter(
@@ -27,7 +28,7 @@ final GoRouter appRouter = GoRouter(
             ); // 返回带底部导航的壳组件。
           }, // builder 回调结束。
       branches: <StatefulShellBranch>[
-        // 定义四个 Tab 分支路由。
+        // 定义五个 Tab 分支路由。
         StatefulShellBranch(
           // 定义第一个分支（首页）。
           preload: false, // 关闭预加载以实现按需初始化。
@@ -74,7 +75,22 @@ final GoRouter appRouter = GoRouter(
           ], // 网络分支 routes 结束。
         ), // 网络分支定义结束。
         StatefulShellBranch(
-          // 定义第四个分支（设置）。
+          // 定义第四个分支（Store）。
+          preload: false, // 关闭预加载以实现按需初始化。
+          routes: <RouteBase>[
+            // Store 分支下的路由列表。
+            GoRoute(
+              // 定义 Store 路由节点。
+              path: '/store', // Store 路由路径。
+              builder: (BuildContext context, GoRouterState state) {
+                // Store 页面构建函数。
+                return const StoreTabPage(); // 返回 Store Tab 组件。
+              }, // Store builder 结束。
+            ), // Store GoRoute 定义结束。
+          ], // Store 分支 routes 结束。
+        ), // Store 分支定义结束。
+        StatefulShellBranch(
+          // 定义第五个分支（设置）。
           preload: false, // 关闭预加载以实现按需初始化。
           routes: <RouteBase>[
             // 设置分支下的路由列表。
