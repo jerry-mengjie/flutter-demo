@@ -48,6 +48,12 @@ class MainTabScaffold extends StatelessWidget {
             label: strings.tr('profile.title'), // 我的标签文本。
           ), // 我的目的地结束。
           NavigationDestination(
+            // 网络目的地配置。
+            icon: Icon(Icons.cloud_outlined), // 网络未选中图标。
+            selectedIcon: Icon(Icons.cloud), // 网络选中图标。
+            label: strings.tr('network.title'), // 网络标签文本。
+          ), // 网络目的地结束。
+          NavigationDestination(
             // 设置目的地配置。
             icon: Icon(Icons.settings_outlined), // 设置未选中图标。
             selectedIcon: Icon(Icons.settings), // 设置选中图标。

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart'; // 导入 Flutter 基础 UI 库。
 import 'package:go_router/go_router.dart'; // 导入 go_router 路由库。
 
 import 'features/home/home_tab_page.dart'; // 导入首页 Tab 页面。
+import 'features/network/network_tab_page.dart'; // 导入网络请求演示 Tab 页面。
 import 'features/profile/profile_tab_page.dart'; // 导入个人页 Tab 页面。
 import 'features/settings/settings_tab_page.dart'; // 导入设置 Tab 页面。
 import 'shell/main_tab_scaffold.dart'; // 导入底部导航壳页面。
@@ -26,7 +27,7 @@ final GoRouter appRouter = GoRouter(
             ); // 返回带底部导航的壳组件。
           }, // builder 回调结束。
       branches: <StatefulShellBranch>[
-        // 定义三个 Tab 分支路由。
+        // 定义四个 Tab 分支路由。
         StatefulShellBranch(
           // 定义第一个分支（首页）。
           preload: false, // 关闭预加载以实现按需初始化。
@@ -58,7 +59,22 @@ final GoRouter appRouter = GoRouter(
           ], // 我的分支 routes 结束。
         ), // 我的分支定义结束。
         StatefulShellBranch(
-          // 定义第三个分支（设置）。
+          // 定义第三个分支（网络）。
+          preload: false, // 关闭预加载以实现按需初始化。
+          routes: <RouteBase>[
+            // 网络分支下的路由列表。
+            GoRoute(
+              // 定义网络路由节点。
+              path: '/network', // 网络路由路径。
+              builder: (BuildContext context, GoRouterState state) {
+                // 网络页面构建函数。
+                return const NetworkTabPage(); // 返回网络 Tab 组件。
+              }, // 网络 builder 结束。
+            ), // 网络 GoRoute 定义结束。
+          ], // 网络分支 routes 结束。
+        ), // 网络分支定义结束。
+        StatefulShellBranch(
+          // 定义第四个分支（设置）。
           preload: false, // 关闭预加载以实现按需初始化。
           routes: <RouteBase>[
             // 设置分支下的路由列表。

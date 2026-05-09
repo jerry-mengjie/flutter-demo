@@ -18,7 +18,9 @@ class AppStrings {
   static AppStrings fromLocale(Locale locale) {
     // 根据传入 Locale 创建文案访问实例。
     final bool isEnglish = locale.languageCode == 'en'; // 判断当前是否为英文语言代码。
-    return AppStrings._(isEnglish ? stringsEn : stringsZh); // 英文返回 stringsEn，否则返回 stringsZh。
+    return AppStrings._(
+      isEnglish ? stringsEn : stringsZh,
+    ); // 英文返回 stringsEn，否则返回 stringsZh。
   }
 
   String tr(String key) {
