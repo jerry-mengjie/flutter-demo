@@ -4,6 +4,7 @@ import 'package:flutter_localizations/flutter_localizations.dart'; // 导入 Flu
 import 'app_settings.dart'; // 导入全局应用设置状态。
 import 'app_router.dart'; // 导入全局路由配置。
 import 'l10n/app_strings.dart'; // 导入应用文案工具。
+import 'widgets/global_loading_overlay.dart'; // 导入全局 loading 覆盖层组件。
 
 void main() {
   // 应用入口函数。
@@ -54,6 +55,16 @@ class MyApp extends StatelessWidget {
             GlobalCupertinoLocalizations.delegate, // Cupertino 组件国际化支持。
           ], // 国际化委托列表结束。
           routerConfig: appRouter, // 注入 go_router 的路由配置。
+          builder: (BuildContext context, Widget? child) {
+            // 为所有路由页面统一注入全局 loading 层。
+            if (child == null) {
+              // child 为空时返回空组件避免空指针。
+              return const SizedBox.shrink(); // 直接返回空视图。
+            } // child 判空分支结束。
+            return GlobalLoadingOverlay(
+              child: child,
+            ); // 包裹路由页面并开启全局 loading 监听。
+          }, // builder 配置结束。
         ); // MaterialApp.router 构建结束。
       }, // AnimatedBuilder builder 回调结束。
     ); // AnimatedBuilder 构建结束。
