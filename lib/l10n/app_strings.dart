@@ -23,8 +23,11 @@ class AppStrings {
     ); // 英文返回 stringsEn，否则返回 stringsZh。
   }
 
-  String tr(String key) {
-    // 根据 key 获取文案，不存在时回退显示 key 本身。
-    return _strings[key] ?? key; // 返回命中文案或默认 key。
+  String tr(String key, {List<String> args = const []}) {
+    String text = _strings[key] ?? key;
+    for (int i = 0; i < args.length; i++) {
+      text = text.replaceAll('{$i}', args[i]);
+    }
+    return text;
   }
 }

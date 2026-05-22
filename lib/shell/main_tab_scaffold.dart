@@ -60,6 +60,12 @@ class MainTabScaffold extends StatelessWidget {
             label: strings.tr('store.title'), // Store 标签文本。
           ), // Store 目的地结束。
           NavigationDestination(
+            // 内存泄露目的地配置。
+            icon: Icon(Icons.bug_report_outlined), // 内存泄露未选中图标。
+            selectedIcon: Icon(Icons.bug_report), // 内存泄露选中图标。
+            label: strings.tr('memoryLeak.title'), // 内存泄露标签文本。
+          ), // 内存泄露目的地结束。
+          NavigationDestination(
             // 设置目的地配置。
             icon: Icon(Icons.settings_outlined), // 设置未选中图标。
             selectedIcon: Icon(Icons.settings), // 设置选中图标。

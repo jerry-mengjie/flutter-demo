@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart'; // 导入 go_router 路由库。
 import 'features/home/home_tab_page.dart'; // 导入首页 Tab 页面。
 import 'features/network/network_tab_page.dart'; // 导入网络请求演示 Tab 页面。
 import 'features/profile/profile_tab_page.dart'; // 导入个人页 Tab 页面。
+import 'features/memory_leak/memory_leak_tab_page.dart'; // 导入内存泄露演示 Tab 页面。
 import 'features/settings/settings_tab_page.dart'; // 导入设置 Tab 页面。
 import 'features/store/store_tab_page.dart'; // 导入 Store 持久化演示 Tab 页面。
 import 'shell/main_tab_scaffold.dart'; // 导入底部导航壳页面。
@@ -90,7 +91,22 @@ final GoRouter appRouter = GoRouter(
           ], // Store 分支 routes 结束。
         ), // Store 分支定义结束。
         StatefulShellBranch(
-          // 定义第五个分支（设置）。
+          // 定义第五个分支（内存泄露）。
+          preload: false, // 关闭预加载以实现按需初始化。
+          routes: <RouteBase>[
+            // 内存泄露分支下的路由列表。
+            GoRoute(
+              // 定义内存泄露路由节点。
+              path: '/memory-leak', // 内存泄露路由路径。
+              builder: (BuildContext context, GoRouterState state) {
+                // 内存泄露页面构建函数。
+                return const MemoryLeakTabPage(); // 返回内存泄露 Tab 组件。
+              }, // 内存泄露 builder 结束。
+            ), // 内存泄露 GoRoute 定义结束。
+          ], // 内存泄露分支 routes 结束。
+        ), // 内存泄露分支定义结束。
+        StatefulShellBranch(
+          // 定义第六个分支（设置）。
           preload: false, // 关闭预加载以实现按需初始化。
           routes: <RouteBase>[
             // 设置分支下的路由列表。
